@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Harmonia — Cronograma de conteúdo</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e9e6df;
+    --bg-light: #f4f1ea;
+    --shadow-dark: #c9c5ba;
+    --shadow-light: #ffffff;
+    --gold: #b8923f;
+    --gold-light: #d9b876;
+    --gold-deep: #8a6a2c;
+    --ink: #2e2a22;
+    --ink-soft: #6b6457;
+    --card-bg: #ece9e1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 64px 20px 80px;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .logo-wrap {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: var(--bg-light);
+    box-shadow:
+      8px 8px 18px var(--shadow-dark),
+      -8px -8px 18px var(--shadow-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .logo-wrap img {
+    width: 64px;
+    height: auto;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 42px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 360px;
+    line-height: 1.6;
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--bg-light);
+    box-shadow:
+      inset 4px 4px 10px var(--shadow-dark),
+      inset -4px -4px 10px var(--shadow-light);
+  }
+
+  .progress span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    letter-spacing: 0.04em;
+  }
+
+  .progress .dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+  }
+
+  .timeline {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .post-card {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    background: var(--card-bg);
+    border-radius: 22px;
+    box-shadow:
+      9px 9px 20px var(--shadow-dark),
+      -9px -9px 20px var(--shadow-light);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      12px 12px 26px var(--shadow-dark),
+      -12px -12px 26px var(--shadow-light);
+  }
+
+  .post-number {
+    flex: 0 0 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    background: linear-gradient(160deg, #f1ecdf, #e3dcc8);
+    position: relative;
+  }
+
+  .post-number::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 1px;
+    background: rgba(138, 106, 44, 0.18);
+  }
+
+  .post-body {
+    flex: 1;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .post-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 4px 11px;
+    border-radius: 999px;
+    color: var(--gold-deep);
+    background: var(--bg-light);
+    box-shadow:
+      inset 2px 2px 5px var(--shadow-dark),
+      inset -2px -2px 5px var(--shadow-light);
+  }
+
+  .pill.format {
+    color: var(--ink-soft);
+  }
+
+  .post-card.featured .post-number {
+    background: linear-gradient(160deg, var(--gold-light), var(--gold-deep));
+    color: #fff8ea;
+  }
+
+  .post-card.featured .post-number::after {
+    background: rgba(255,255,255,0.25);
+  }
+
+  footer {
+    margin-top: 56px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 32px; }
+    .post-number { flex-basis: 64px; font-size: 24px; }
+    .post-body { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Casa Harmonia">
+    </div>
+    <p class="eyebrow">Casa Harmonia</p>
+    <h1>Cronograma do mês</h1>
+    <p class="subtitle">Conteúdos planejados para Instagram, de segunda a sexta-feira.</p>
+    <div class="progress">
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <span>8 posts</span>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="post-card featured">
+      <div class="post-number">01</div>
+      <div class="post-body">
+        <p class="post-title">Penteados do Kevin</p>
+        <div class="post-meta">
+          <span class="pill format">Carrossel</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-number">02</div>
+      <div class="post-body">
+        <p class="post-title">Caspa, oleosidade e sensibilidade no couro cabeludo</p>
+        <div class="post-meta">
+          <span class="pill">Terapia capilar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-number">03</div>
+      <div class="post-body">
+        <p class="post-title">Antes e depois geral</p>
+        <div class="post-meta">
+          <span class="pill">Transformação</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-number">04</div>
+      <div class="post-body">
+        <p class="post-title">Hidratação x nutrição: qual seu cabelo precisa</p>
+        <div class="post-meta">
+          <span class="pill">Tratamento Casa Harmonia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-number">05</div>
+      <div class="post-body">
+        <p class="post-title">Crescimento capilar</p>
+        <div class="post-meta">
+          <span class="pill">Terapia capilar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-number">06</div>
+      <div class="post-body">
+        <p class="post-title">Reconstrução capilar</p>
+        <div class="post-meta">
+          <span class="pill">Tratamento Casa Harmonia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-number">07</div>
+      <div class="post-body">
+        <p class="post-title">Histórias de clientes / experiência Casa Harmonia</p>
+        <div class="post-meta">
+          <span class="pill">Conexão emocional</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card featured">
+      <div class="post-number">08</div>
+      <div class="post-body">
+        <p class="post-title">Dia de aplicações de botox na Casa Harmonia</p>
+        <div class="post-meta">
+          <span class="pill format">Gravação do evento</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Casa Harmonia · Planejamento de conteúdo</p>
+  </footer>
+
+</body>
+</html>
